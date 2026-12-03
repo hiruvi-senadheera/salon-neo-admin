@@ -85,7 +85,7 @@ export default function DashboardLayout({
         </header>
 
         {/* Page Content */}
-        <main className="p-4 md:p-8">
+        <main className="p-4 md:p-4">
           <div className="mx-auto w-full max-w-[1600px]">
             {children}
           </div>
