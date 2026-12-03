@@ -24,7 +24,7 @@ export default function AddProductPage() {
     const [stock, setStock] = useState("0")
     const [price, setPrice] = useState("0")
     const [status, setStatus] = useState("ACTIVE")
-    const [compareAtPrice, setCompareAtPrice] = useState("0")
+    const [compareAt, setCompareAt] = useState("0")
     const [brand, setBrand] = useState("")
     const [model, setModel] = useState("")
 
@@ -52,7 +52,7 @@ export default function AddProductPage() {
                 stock: Number(stock),
                 status: status,
                 price: Number(price),
-                compareAt: compareAtPrice.trim() === "" ? null : Number(compareAtPrice),
+                compareAt: compareAt.trim() === "" ? null : Number(compareAt),
                 brand: brand.trim() || null,
                 model: model.trim() || null,
                 media: media
@@ -252,8 +252,8 @@ export default function AddProductPage() {
                             min="0"
                             placeholder="0.00"
                             className="h-10"
-                            value={compareAtPrice}
-                            onChange={(e) => setCompareAtPrice(e.target.value)}
+                            value={compareAt}
+                            onChange={(e) => setCompareAt(e.target.value)}
                         />
 
                         <p className="text-xs text-muted-foreground">

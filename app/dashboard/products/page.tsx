@@ -4,12 +4,12 @@ import { Button } from "@/components/ui/button"
 import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "@/components/ui/pagination"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import api from "@/lib/api"
-import { Plus } from "lucide-react"
+import { Pen, Plus } from "lucide-react"
 import Link from "next/link"
 import { useSearchParams } from "next/navigation"
-import { useEffect, useState } from "react"
+import { Suspense, useEffect, useState } from "react"
 
-export default function DashboardProducts(){
+function DashboardProducts(){
 
   const [products, setProducts] = useState([])
 
@@ -144,7 +144,13 @@ export default function DashboardProducts(){
                       <TableCell className="text-gray-400">{item.compareAt}</TableCell>
                       <TableCell className="text-gray-400">{item.brand}</TableCell>
                       <TableCell className="text-gray-400">{item.model}</TableCell>
-                      <TableCell></TableCell>
+                      <TableCell>
+                        <div>
+                          <Link href = {"/dashboard/products/edit-products?productId="+item.id}>
+                            <Pen/>
+                          </Link>                         
+                        </div>
+                      </TableCell>
 
                     </TableRow>
                   )
@@ -204,4 +210,14 @@ export default function DashboardProducts(){
     </div>
   )
 
+}
+
+
+
+export default function ProductsPageWrapper(){
+  return(
+    <Suspense fallback={<h1>Loading...</h1>}>
+      <DashboardProducts/>
+    </Suspense>    
+  )
 }
