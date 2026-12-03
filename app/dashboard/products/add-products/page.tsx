@@ -39,73 +39,43 @@ export default function AddProductPage() {
         }
     ])
 
-    // async function addProduct() {
-    //     setIsLoading(true)
-    //     try{
-    //         const stockInNumber = parseInt(stock)
-    //         const priceInNumber = parseFloat(price)
-    //         const compareAtPriceInNumber = parseFloat(compareAtPrice)
+   
+    async function addProduct() {
+        setIsLoading(true)
 
-    //         const productData = {
-    //             sku : sku,
-    //             name : name,
-    //             altNames : altNames,
-    //             description : description,
-    //             stock : stock,
-    //             status : status,
-    //             price : price,
-    //             compareAtPrice : compareAtPrice,
-    //             brand : brand,
-    //             model : model,
-    //             media : media
-    //         }
-    //         await api.post("/api/products", productData)
-    //         toast.success("Product added successfully")
-    //         router.push("/dashboard/products")
-
-    //     }catch(error){
-    //         console.error("Error adding product : ",error)
-    //     }
-    //     setIsLoading(false)
-    // }
-
-
-        async function addProduct() {
-            setIsLoading(true)
-
-            try {
-                const productData = {
-                    sku: sku.trim(),
-                    name: name.trim(),
-                    altNames: altNames,
-                    description: description.trim(),
-                    stock: Number(stock),
-                    status: status,
-                    price: Number(price),
-                    compareAt: compareAtPrice.trim() === "" ? null : Number(compareAtPrice),
-                    brand: brand.trim() || null,
-                    model: model.trim() || null,
-                    media: media
-                }
-
-                console.log("Product Data:", productData)
-
-                await api.post("/api/products", productData)
-
-                toast.success("Product added successfully")
-                router.push("/dashboard/products")
-
-            } catch (error: any) {
-                console.error("Error adding product:", error.response?.data || error)
-
-                toast.error(
-                    error.response?.data?.message || "Failed to add product"
-                )
-
-            } finally {
-                setIsLoading(false)
+        try {
+            const productData = {
+                sku: sku.trim(),
+                name: name.trim(),
+                altNames: altNames,
+                description: description.trim(),
+                stock: Number(stock),
+                status: status,
+                price: Number(price),
+                compareAt: compareAtPrice.trim() === "" ? null : Number(compareAtPrice),
+                brand: brand.trim() || null,
+                model: model.trim() || null,
+                media: media
             }
+
+            console.log("Product Data:", productData)
+
+            await api.post("/api/products", productData)
+
+            toast.success("Product added successfully")
+            router.push("/dashboard/products")
+
+        } catch (error: any) {
+            console.error("Error adding product:", error.response?.data || error)
+
+            toast.error(
+                error.response?.data?.message || "Failed to add product"
+            )
+
+        } finally {
+            setIsLoading(false)
         }
+    }
 
 
     return (
