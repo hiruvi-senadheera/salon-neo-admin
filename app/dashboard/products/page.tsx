@@ -1,240 +1,141 @@
-import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+"use client"
 
-const products = [
-  {
-    sku: "SAL001",
-    name: "Keratin Hair Treatment",
-    altNames: ["Keratin Treatment", "Hair Smoothing Treatment"],
-    description:
-      "Professional keratin hair treatment designed to reduce frizz, smooth hair, and improve shine.",
-    stock: 25,
-    status: "ACTIVE",
-    price: 8500,
-    compareAt: 10000,
-    brand: "L'Oreal",
-    model: "Keratin Smooth",
-    media: [
-      {
-        url: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=800",
-        type: "IMAGE",
-      },
-      {
-        url: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800",
-        type: "IMAGE",
-      },
-      {
-        url: "https://videos.pexels.com/video-files/3997383/3997383-hd_1920_1080_25fps.mp4",
-        type: "VIDEO",
-      },
-    ],
-  },
-
-  {
-    sku: "SAL002",
-    name: "Argan Hair Oil",
-    altNames: ["Hair Oil", "Moroccan Argan Oil"],
-    description:
-      "Nourishing argan hair oil that helps repair dry and damaged hair while adding a natural shine.",
-    stock: 40,
-    status: "ACTIVE",
-    price: 3500,
-    compareAt: 4200,
-    brand: "Moroccanoil",
-    model: "Treatment Original",
-    media: [
-      {
-        url: "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=800",
-        type: "IMAGE",
-      },
-      {
-        url: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=800",
-        type: "IMAGE",
-      },
-    ],
-  },
-
-  {
-    sku: "SAL003",
-    name: "Professional Hair Dryer",
-    altNames: ["Hair Dryer", "Blow Dryer"],
-    description:
-      "High-performance professional hair dryer with multiple heat and speed settings for salon and home use.",
-    stock: 15,
-    status: "ACTIVE",
-    price: 12500,
-    compareAt: 15000,
-    brand: "Philips",
-    model: "HP8108",
-    media: [
-      {
-        url: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800",
-        type: "IMAGE",
-      },
-      {
-        url: "https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?w=800",
-        type: "IMAGE",
-      },
-    ],
-  },
-
-  {
-    sku: "SAL004",
-    name: "Hair Repair Shampoo",
-    altNames: ["Repair Shampoo", "Damage Repair Shampoo"],
-    description:
-      "Gentle cleansing shampoo formulated to strengthen damaged hair and restore moisture.",
-    stock: 50,
-    status: "ACTIVE",
-    price: 2800,
-    compareAt: 3200,
-    brand: "L'Oreal",
-    model: "Total Repair 5",
-    media: [
-      {
-        url: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=800",
-        type: "IMAGE",
-      },
-    ],
-  },
-
-  {
-    sku: "SAL005",
-    name: "Professional Hair Straightener",
-    altNames: ["Hair Straightener", "Flat Iron"],
-    description:
-      "Professional ceramic hair straightener designed for smooth styling and long-lasting results.",
-    stock: 12,
-    status: "ACTIVE",
-    price: 9500,
-    compareAt: 11500,
-    brand: "Philips",
-    model: "HP8321",
-    media: [
-      {
-        url: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800",
-        type: "IMAGE",
-      },
-      {
-        url: "https://videos.pexels.com/video-files/3997383/3997383-hd_1920_1080_25fps.mp4",
-        type: "VIDEO",
-      },
-    ],
-  },
-
-  {
-    sku: "SAL006",
-    name: "Hydrating Face Serum",
-    altNames: ["Face Serum", "Hydration Serum"],
-    description:
-      "Lightweight hydrating face serum designed to improve skin moisture and leave skin feeling refreshed.",
-    stock: 30,
-    status: "ACTIVE",
-    price: 4500,
-    compareAt: 5500,
-    brand: "The Ordinary",
-    model: "Hyaluronic Acid 2% + B5",
-    media: [
-      {
-        url: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=800",
-        type: "IMAGE",
-      },
-      {
-        url: "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=800",
-        type: "IMAGE",
-      },
-    ],
-  },
-
-  {
-    sku: "SAL007",
-    name: "Hair Styling Gel",
-    altNames: ["Styling Gel", "Hair Gel"],
-    description:
-      "Long-lasting hair styling gel providing strong hold and a natural-looking finish.",
-    stock: 0,
-    status: "INACTIVE",
-    price: 1800,
-    compareAt: null,
-    brand: "Gatsby",
-    model: "Moving Rubber",
-    media: [
-      {
-        url: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=800",
-        type: "IMAGE",
-      },
-    ],
-  },
-
-  {
-    sku: "SAL008",
-    name: "Professional Hair Brush",
-    altNames: ["Hair Brush", "Styling Brush"],
-    description:
-      "Professional salon hair brush suitable for detangling, blow drying, and everyday styling.",
-    stock: 35,
-    status: "ACTIVE",
-    price: 2200,
-    compareAt: 2700,
-    brand: "Tangle Teezer",
-    model: "Professional Brush",
-    media: [
-      {
-        url: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800",
-        type: "IMAGE",
-      },
-    ],
-  },
-]
-
-// export default products
-
-
+import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "@/components/ui/pagination"
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import api from "@/lib/api"
+import { useSearchParams } from "next/navigation"
+import { useEffect, useState } from "react"
 
 export default function DashboardProducts(){
 
-    return(
-        <div className="w-full h-full">
-            <Table>
-                <TableHeader>
-                    <TableRow>
-                        <TableHead></TableHead>
-                        <TableHead>SKU</TableHead>
-                        <TableHead>Name</TableHead>
-                        <TableHead>Stock</TableHead>
-                        <TableHead>Status</TableHead>
-                        <TableHead>Price</TableHead>
-                        <TableHead>Compare At</TableHead>
-                        <TableHead>Brand</TableHead>
-                        <TableHead>Model</TableHead>
-                        <TableHead>Actions</TableHead>
-                    </TableRow>
-                </TableHeader>
+  const [products, setProducts] = useState([])
 
-                <TableBody>
-                    {
-                        products.map(
-                            (item,index)=>{
-                                return(
-                                    <TableRow key={index}>
-                                        <TableCell><img src={item.media[0].url} alt={item.name} className="w-12 aspect-square rounded-full"/></TableCell>
-                                        <TableCell>{item.sku}</TableCell>
-                                        <TableCell>{item.name}</TableCell>
-                                        <TableCell>{item.stock}</TableCell>
-                                        <TableCell>{item.status}</TableCell>
-                                        <TableCell>{item.price}</TableCell>
-                                        <TableCell>{item.compareAt}</TableCell>
-                                        <TableCell>{item.brand}</TableCell>
-                                        <TableCell>{item.model}</TableCell>
-                                    </TableRow>
-                                )
-                            }
-                        )
-                    }
-                </TableBody>
+  const parameters = useSearchParams()
 
-            </Table>
-            
-        </div>
+  const [pagination, setPagination] = useState(
+    {
+      pageNumber : parameters.get("pageNumber") || 1,
+      pageSize : parameters.get("pageSize") || 10,
+      totalCount : 0,
+      totalPages : 0
+    }
+  )
+
+  useEffect(()=>{
+    api.get("/api/products",{
+      params : {
+        pageNumber : Number(parameters.get("pageNumber")) || 1,
+        pageSize : Number(parameters.get("pageSize")) || 10
+      }
+    }).then(
+      (res)=>{
+        setProducts(res.data.products)
+        setPagination(res.data.pagination)
+      }
     )
+  },[parameters])
+
+  return(
+    <div className="w-full h-full space-y-6">
+
+      <div className="w-full overflow-x-auto rounded-lg border bg-white shadow-sm">
+
+        <Table>
+
+          <TableHeader>
+            <TableRow className="bg-gray-100 hover:bg-gray-100 border-b">
+
+              <TableHead className="w-16 font-semibold text-gray-700"></TableHead>
+              <TableHead className="font-semibold text-gray-700">SKU</TableHead>
+              <TableHead className="font-semibold text-gray-700">Name</TableHead>
+              <TableHead className="font-semibold text-gray-700">Stock</TableHead>
+              <TableHead className="font-semibold text-gray-700">Status</TableHead>
+              <TableHead className="font-semibold text-gray-700">Price</TableHead>
+              <TableHead className="font-semibold text-gray-700">Compare At</TableHead>
+              <TableHead className="font-semibold text-gray-700">Brand</TableHead>
+              <TableHead className="font-semibold text-gray-700">Model</TableHead>
+              <TableHead className="font-semibold text-gray-700">Actions</TableHead>
+
+            </TableRow>
+          </TableHeader>
+
+          <TableBody>
+            {
+              products.map(
+                (item,index)=>{
+                  return(
+                    <TableRow key={index} className="hover:bg-gray-50 transition-colors">
+
+                      <TableCell className="p-3">
+                        <img src={item.media?.[0]?.url || "/placeholder.png"} alt={item.name} className="w-12 h-12 object-cover rounded-lg border"/>
+                      </TableCell>
+
+                      <TableCell className="font-medium text-gray-600 whitespace-nowrap">{item.sku}</TableCell>
+                      <TableCell className="font-medium text-gray-900 whitespace-nowrap">{item.name}</TableCell>
+                      <TableCell className="text-gray-600">{item.stock}</TableCell>
+                      <TableCell className="text-gray-600">{item.status}</TableCell>
+                      <TableCell className="font-medium text-gray-700">{item.price}</TableCell>
+                      <TableCell className="text-gray-600">{item.compareAt}</TableCell>
+                      <TableCell className="text-gray-600">{item.brand}</TableCell>
+                      <TableCell className="text-gray-600">{item.model}</TableCell>
+                      <TableCell></TableCell>
+
+                    </TableRow>
+                  )
+                }
+              )
+            }
+          </TableBody>
+
+        </Table>
+
+      </div>
+
+      <Pagination>
+
+        <PaginationContent>
+
+          <PaginationItem>
+            <PaginationPrevious
+              href={`/dashboard/products?pageSize=${pagination.pageSize}&pageNumber=${Number(pagination.pageNumber) - 1}`}
+              className={Number(pagination.pageNumber) <= 1 ? "pointer-events-none opacity-50" : "cursor-pointer"}
+            />
+          </PaginationItem>
+
+          {
+            Array.from({length: pagination.totalPages}, (_, index) => index + 1).map(
+              (page)=>{
+                return(
+                  <PaginationItem key={page}>
+                    <PaginationLink
+                      href={`/dashboard/products?pageSize=${pagination.pageSize}&pageNumber=${page}`}
+                      isActive={Number(pagination.pageNumber) === page}
+                      className="cursor-pointer"
+                    >
+                      {page}
+                    </PaginationLink>
+                  </PaginationItem>
+                )
+              }
+            )
+          }
+
+          <PaginationItem>
+            <PaginationNext
+              href={`/dashboard/products?pageSize=${pagination.pageSize}&pageNumber=${Number(pagination.pageNumber) + 1}`}
+              className={
+                Number(pagination.pageNumber) >= pagination.totalPages
+                  ? "pointer-events-none opacity-50"
+                  : "cursor-pointer"
+              }
+            />
+          </PaginationItem>
+
+        </PaginationContent>
+
+      </Pagination>
+
+    </div>
+  )
 
 }
