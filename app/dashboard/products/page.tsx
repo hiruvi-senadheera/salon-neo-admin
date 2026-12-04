@@ -1,6 +1,7 @@
 "use client"
 
 import { Button } from "@/components/ui/button"
+import DeleteProducts from "@/components/delete-products"
 import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "@/components/ui/pagination"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import api from "@/lib/api"
@@ -145,10 +146,11 @@ function DashboardProducts(){
                       <TableCell className="text-gray-400">{item.brand}</TableCell>
                       <TableCell className="text-gray-400">{item.model}</TableCell>
                       <TableCell>
-                        <div>
+                        <div className="flex justify-center items-center gap-4 px-2">
                           <Link href = {"/dashboard/products/edit-products?productId="+item.id}>
                             <Pen/>
-                          </Link>                         
+                          </Link> 
+                           <DeleteProducts product={item}/>                       
                         </div>
                       </TableCell>
 
